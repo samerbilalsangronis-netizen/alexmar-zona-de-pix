@@ -1,4 +1,4 @@
-"""Reel ALEXMAR "HOT SALE" jueves 3 y viernes 4 de diciembre (sede Pueblo Llano).
+"""Reel ALEXMAR "HOT SALE" viernes 4 y sábado 5 de diciembre (sede Pueblo Llano).
 Un solo video de Samer hablando a cámara (360x640 de WhatsApp) + barras con la marca grande, títulos y cierre.
 Conserva la voz (limpia y normalizada) para que Samer le meta la música por debajo en CapCut.
 Uso: python build_hotsale.py <video_fuente.mp4> <salida.mp4>"""
@@ -51,11 +51,11 @@ t = Image.new("RGBA", (1500, 420), (0, 0, 0, 0)); ImageDraw.Draw(t).text((20, 0)
 t = t.rotate(58, expand=True, resample=Image.BICUBIC); cv.alpha_composite(t, ((W - t.width) // 2, (H - t.height) // 2))
 # sello fijo arriba a la derecha
 fs1 = ImageFont.truetype(ANTON, 58); fs2 = ImageFont.truetype(M9, 24); dr = ImageDraw.Draw(cv)
-sw = max(dr.textlength("HOT SALE", font=fs1), dr.textlength("3 Y 4 DE DICIEMBRE", font=fs2)) + 56
+sw = max(dr.textlength("HOT SALE", font=fs1), dr.textlength("4 Y 5 DE DICIEMBRE", font=fs2)) + 56
 sx, sy = W - 30 - sw, BAR + 26
 dr.rounded_rectangle((sx, sy, sx + sw, sy + 122), radius=22, fill=HOT + (240,))
 dr.text((sx + (sw - dr.textlength("HOT SALE", font=fs1)) / 2, sy + 4), "HOT SALE", font=fs1, fill=CREAM)
-dr.text((sx + (sw - dr.textlength("3 Y 4 DE DICIEMBRE", font=fs2)) / 2, sy + 84), "3 Y 4 DE DICIEMBRE", font=fs2, fill=(20, 20, 20))
+dr.text((sx + (sw - dr.textlength("4 Y 5 DE DICIEMBRE", font=fs2)) / 2, sy + 84), "4 Y 5 DE DICIEMBRE", font=fs2, fill=(20, 20, 20))
 cv.save(f"{TMP}/bars.png")
 
 
@@ -79,11 +79,11 @@ def card(name, kicker, big, y=1180, size=150, col=CREAM, sub=None):
 
 # títulos según lo que va diciendo Samer (tiempos del audio)
 card("t0", "¡ATENCIÓN!", "HOT SALE", size=230, col=HOT)
-card("t1", "DICIEMBRE", "JUEVES 3 Y VIERNES 4", size=140)
+card("t1", "DICIEMBRE", "VIERNES 4 Y SÁBADO 5", size=140)
 card("t2", "POR PRIMERA VEZ", "SEDE PUEBLO LLANO", size=140, col=LIGHT)
 card("t3", "HOT SALE", "PROMOCIONES EN PRECIOS", size=130)
 card("t4", "LUCES · PISOS · SONIDO · ACCESORIOS", "TODO PARA TU CARRO", size=130, col=LIGHT)
-card("t5", "JUEVES 3 Y VIERNES 4 DE DICIEMBRE", "HOT SALE", size=230, col=HOT)
+card("t5", "GRAN VIERNES NEGRO", "HOT SALE", size=230, col=HOT)
 card("t6", "C-9, SECTOR LA CURVA DE LOS LUISES", "TE ESPERAMOS", size=160, sub="Sede Pueblo Llano")
 ovl = [("t0", 0.15, 5.0), ("t1", 5.1, 10.8), ("t2", 10.9, 16.5), ("t3", 16.6, 21.0),
        ("t4", 21.1, 27.7), ("t5", 27.8, 33.9), ("t6", 34.0, DUR)]
@@ -97,7 +97,7 @@ y = text(cv, W // 2, y, "ALEXMAR", ImageFont.truetype(ANTON, 210), TERRA, sp=12)
 fb1 = ImageFont.truetype(ANTON, 120); bw = dr.textlength("HOT SALE", font=fb1) + 120
 ImageDraw.Draw(cv).rounded_rectangle(((W - bw) / 2, y, (W + bw) / 2, y + 170), radius=34, fill=HOT + (255,))
 text(cv, W // 2, y + 14, "HOT SALE", fb1, CREAM, sp=6); y += 200
-y = text(cv, W // 2, y, "JUEVES 3 Y VIERNES 4 DE DICIEMBRE", ImageFont.truetype(M9, 44), LIGHT, sp=2) + 34
+y = text(cv, W // 2, y, "VIERNES 4 Y SÁBADO 5 DE DICIEMBRE", ImageFont.truetype(M9, 44), LIGHT, sp=2) + 34
 y = text(cv, W // 2, y, "0416-676 83 93", ImageFont.truetype(ANTON, 120), CREAM, sp=4) + 26
 y = text(cv, W // 2, y, "Sede Pueblo Llano", ImageFont.truetype(M9, 46), CREAM) + 12
 y = text(cv, W // 2, y, "C-9, sector La Curva de Los Luises", ImageFont.truetype(M7, 40), CREAM) + 14
